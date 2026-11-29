@@ -1,39 +1,39 @@
 namespace BuildAnalyzer.Core;
 
-/// <summary>��ࠪ���⨪� ���ᮭ��� � ����� �஭� ᡮન.</summary>
+/// <summary>Характеристики персонажа и расчёт урона сборки.</summary>
 public class Character
 {
-    /// <summary>��� ���ᮭ���.</summary>
+    /// <summary>Имя персонажа.</summary>
     public string Name { get; set; } = "";
 
-    /// <summary>������� �⠪� ���ᮭ���.</summary>
+    /// <summary>Базовая атака персонажа.</summary>
     public double BaseAttack { get; set; }
 
-    /// <summary>�⠪� ��㦨�.</summary>
+    /// <summary>Атака оружия.</summary>
     public double WeaponAttack { get; set; }
 
-    /// <summary>���� ����᪮�� 㤠� � ��業��.</summary>
+    /// <summary>Шанс критического удара в процентах.</summary>
     public double CriticalChance { get; set; }
 
-    /// <summary>�������⥫�� ����᪨� �஭ � ��業��.</summary>
+    /// <summary>Дополнительный критический урон в процентах.</summary>
     public double CriticalDamagePercent { get; set; }
 
-    /// <summary>�����頥� �㬬� ������� �⠪� � �⠪� ��㦨�.</summary>
+    /// <summary>Возвращает сумму базовой атаки и атаки оружия.</summary>
     public double GetTotalAttack() => BaseAttack + WeaponAttack;
 
-    /// <summary>�����頥� �஭ �� ����᪮� 㤠�.</summary>
+    /// <summary>Возвращает урон при критическом ударе.</summary>
     public double GetCriticalDamage() => GetTotalAttack() * (1 + CriticalDamagePercent / 100);
 
-    /// <summary>�����頥� �।��� �������� �஭.</summary>
+    /// <summary>Возвращает средний ожидаемый урон.</summary>
     public double GetAverageDamage() => GetTotalAttack() * (1 + CriticalChance / 100 * CriticalDamagePercent / 100);
 
-    /// <summary>��।���� ३⨭� �� �।���� �஭�.</summary>
+    /// <summary>Определяет рейтинг по среднему урону.</summary>
     public string GetRating()
     {
         double damage = GetAverageDamage();
-        if (damage < 1500) return "������";
-        if (damage < 2500) return "��ଠ�쭠�";
-        if (damage < 3500) return "�����";
-        return "�⫨筠�";
+        if (damage < 1500) return "Слабая";
+        if (damage < 2500) return "Нормальная";
+        if (damage < 3500) return "Хорошая";
+        return "Отличная";
     }
 }
